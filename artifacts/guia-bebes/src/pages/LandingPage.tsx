@@ -11,7 +11,6 @@ import {
   CheckCircle,
   Star,
   Clock,
-  Download,
   Lock,
   Infinity,
   MessageCircle,
@@ -453,14 +452,14 @@ export default function LandingPage() {
             </h2>
 
             <div className="mb-4">
-              <p className="text-blue-200 text-sm mb-1 line-through">De R$ 97,00</p>
+              <p className="text-blue-200 text-sm mb-1 line-through">De R$ 69,00</p>
               <div className="flex items-end justify-center gap-1">
                 <span className="text-white text-xl font-bold">R$</span>
-                <span className="text-5xl font-black text-white leading-none">29</span>
+                <span className="text-5xl font-black text-white leading-none">9</span>
                 <span className="text-white text-xl font-bold mb-1">,90</span>
               </div>
               <p className="text-green-300 text-xs mt-1 font-semibold">
-                Você economiza R$ 67,10 hoje!
+                Você economiza R$ 59,10 hoje!
               </p>
             </div>
 
@@ -468,10 +467,6 @@ export default function LandingPage() {
               <div className="flex items-center gap-2">
                 <Infinity className="w-4 h-4 text-green-300 shrink-0" />
                 <span className="text-sm text-white font-semibold">Acesso Vitalício</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Download className="w-4 h-4 text-green-300 shrink-0" />
-                <span className="text-sm text-white font-semibold">PDF para imprimir e guardar</span>
               </div>
               <div className="flex items-center gap-2">
                 <Shield className="w-4 h-4 text-green-300 shrink-0" />
@@ -491,7 +486,7 @@ export default function LandingPage() {
             </a>
             <p className="text-blue-200 text-xs mt-3 flex items-center justify-center gap-1">
               <Lock className="w-3 h-3" />
-              Pagamento seguro via Pix, Cartão ou Boleto
+              Pagamento seguro via Pix ou Cartão
             </p>
           </div>
 
