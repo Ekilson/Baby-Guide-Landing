@@ -455,11 +455,11 @@ export default function LandingPage() {
               <p className="text-blue-200 text-sm mb-1 line-through">De R$ 69,00</p>
               <div className="flex items-end justify-center gap-1">
                 <span className="text-white text-xl font-bold">R$</span>
-                <span className="text-5xl font-black text-white leading-none">9</span>
+                <span className="text-5xl font-black text-white leading-none">4</span>
                 <span className="text-white text-xl font-bold mb-1">,90</span>
               </div>
               <p className="text-green-300 text-xs mt-1 font-semibold">
-                Você economiza R$ 59,10 hoje!
+                Você economiza R$ 64,10 hoje!
               </p>
             </div>
 
