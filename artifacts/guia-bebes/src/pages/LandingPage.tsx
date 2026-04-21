@@ -17,6 +17,10 @@ import {
   MessageCircle,
 } from "lucide-react";
 
+const WHATSAPP_URL =
+  "https://wa.me/5531995784741?text=" +
+  encodeURIComponent("Quero saber mais informações sobre o Guia de 0 a 3 anos");
+
 function useCountdown(minutes: number) {
   const totalSeconds = minutes * 60;
   const [seconds, setSeconds] = useState(totalSeconds);
@@ -238,7 +242,25 @@ export default function LandingPage() {
   const [videoPlaying, setVideoPlaying] = useState(false);
 
   return (
-    <div className="bg-gray-50 min-h-screen font-sans">
+    <div className="bg-gray-50 min-h-screen font-sans relative">
+      {/* Floating WhatsApp Button */}
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Falar no WhatsApp"
+        className="fixed bottom-5 right-5 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 active:bg-green-700 rounded-full shadow-2xl flex items-center justify-center transition-colors pulse-cta"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 32 32"
+          className="w-7 h-7 fill-white"
+          aria-hidden="true"
+        >
+          <path d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 0 1-.315-.1c-.802-.402-1.504-.817-2.163-1.447-.545-.516-1.146-1.29-1.46-1.963a.426.426 0 0 1-.073-.215c0-.33.99-.945.99-1.49 0-.143-.73-2.09-.832-2.335-.143-.372-.214-.487-.6-.487-.187 0-.36-.043-.53-.043-.302 0-.53.115-.746.315-.688.645-1.032 1.318-1.06 2.264v.114c-.015.99.472 1.977 1.017 2.78 1.23 1.82 2.506 3.41 4.554 4.34.616.287 2.035.888 2.722.888.817 0 2.15-.515 2.478-1.318.13-.302.155-.63.155-.946 0-.36-1.43-.918-1.732-1.075M16.005 30c-3.235 0-6.27-1.247-8.566-3.515L2 28l1.572-5.382A11.94 11.94 0 0 1 1.94 16C1.94 8.27 8.273 2 16.005 2 19.74 2 23.21 3.453 25.83 6.075a13.91 13.91 0 0 1 4.16 9.93C30 23.73 23.736 30 16 30Zm0-23.5c-5.302 0-9.625 4.323-9.625 9.625 0 1.957.587 3.842 1.69 5.453l.262.36-.95 3.226 3.298-.94.34.246a9.586 9.586 0 0 0 5.5 1.713c5.3 0 9.624-4.323 9.624-9.625a9.7 9.7 0 0 0-9.625-9.625" />
+        </svg>
+      </a>
+
       <div className="max-w-md mx-auto">
 
         {/* TOP BAR URGÊNCIA */}
@@ -320,14 +342,16 @@ export default function LandingPage() {
           {/* CTA Principal */}
           <div className="mt-6">
             <a
-              href="#oferta"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="pulse-cta block w-full bg-green-500 hover:bg-green-600 active:bg-green-700 text-white font-black text-lg py-5 rounded-2xl text-center shadow-lg transition-colors"
             >
               QUERO O GUIA AGORA 🎉
             </a>
             <p className="text-center text-xs text-gray-500 mt-2 flex items-center justify-center gap-1">
               <Lock className="w-3 h-3" />
-              Pagamento 100% seguro • Acesso imediato
+              Atendimento direto pelo WhatsApp
             </p>
           </div>
         </section>
@@ -486,7 +510,9 @@ export default function LandingPage() {
             </div>
 
             <a
-              href="#"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="pulse-cta block w-full bg-green-500 hover:bg-green-400 text-white font-black text-xl py-5 rounded-2xl shadow-lg transition-colors"
             >
               QUERO O GUIA AGORA 🎉
