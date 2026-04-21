@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import videoSrc from "@assets/CRIATIVO_01_1776789875850.mp4";
 import {
   Brain,
   Heart,
@@ -233,7 +234,7 @@ function WhatsAppBubble({
 
 export default function LandingPage() {
   const countdown = useCountdown(5);
-  const videoRef = useRef<HTMLDivElement>(null);
+  const videoElRef = useRef<HTMLVideoElement>(null);
   const [videoPlaying, setVideoPlaying] = useState(false);
 
   return (
@@ -267,47 +268,53 @@ export default function LandingPage() {
 
           {/* Video Container */}
           <div
-            ref={videoRef}
-            className="relative mx-auto bg-gradient-to-b from-blue-900 to-blue-700 rounded-2xl overflow-hidden cursor-pointer shadow-xl"
+            className="relative mx-auto bg-black rounded-2xl overflow-hidden shadow-xl"
             style={{ aspectRatio: "4/5", maxWidth: "100%" }}
-            onClick={() => setVideoPlaying(!videoPlaying)}
           >
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
-              <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm border-2 border-white/40 shadow-xl">
-                {videoPlaying ? (
-                  <div className="flex gap-1.5">
-                    <div className="w-3 h-8 bg-white rounded-sm" />
-                    <div className="w-3 h-8 bg-white rounded-sm" />
-                  </div>
-                ) : (
+            <video
+              ref={videoElRef}
+              src={videoSrc}
+              className="absolute inset-0 w-full h-full object-cover"
+              playsInline
+              controls={videoPlaying}
+              onPlay={() => setVideoPlaying(true)}
+              onPause={() => setVideoPlaying(false)}
+              onEnded={() => setVideoPlaying(false)}
+            />
+            {!videoPlaying && (
+              <button
+                type="button"
+                onClick={() => {
+                  const v = videoElRef.current;
+                  if (v) {
+                    v.muted = false;
+                    v.play().catch(() => {
+                      v.muted = true;
+                      v.play();
+                    });
+                  }
+                }}
+                className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center bg-gradient-to-b from-blue-900/70 via-blue-800/40 to-blue-900/80 cursor-pointer"
+              >
+                <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm border-2 border-white/40 shadow-xl">
                   <Play className="w-10 h-10 text-white fill-white ml-1" />
-                )}
-              </div>
-              {!videoPlaying && (
-                <>
-                  <p className="text-white font-bold text-lg leading-snug">
-                    Veja como funciona na prática!
-                  </p>
-                  <p className="text-blue-200 text-sm">
-                    Atividades testadas e aprovadas por especialistas em desenvolvimento infantil
-                  </p>
-                  <div className="flex items-center gap-2 bg-white/10 rounded-xl px-4 py-2 border border-white/20">
-                    <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-                    <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-                    <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-                    <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-                    <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-                    <span className="text-white text-xs ml-1 font-semibold">4.9 • +2.400 famílias</span>
-                  </div>
-                </>
-              )}
-              {videoPlaying && (
-                <p className="text-blue-200 text-sm">Reproduzindo demonstração...</p>
-              )}
-            </div>
-            <div className="absolute bottom-3 right-3 bg-black/50 text-white text-xs px-2 py-1 rounded-lg">
-              2:47
-            </div>
+                </div>
+                <p className="text-white font-bold text-lg leading-snug drop-shadow">
+                  Veja como funciona na prática!
+                </p>
+                <p className="text-blue-100 text-sm drop-shadow">
+                  Atividades testadas e aprovadas por especialistas em desenvolvimento infantil
+                </p>
+                <div className="flex items-center gap-2 bg-white/10 rounded-xl px-4 py-2 border border-white/20 backdrop-blur-sm">
+                  <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+                  <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+                  <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+                  <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+                  <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+                  <span className="text-white text-xs ml-1 font-semibold">4.9 • +2.400 famílias</span>
+                </div>
+              </button>
+            )}
           </div>
 
           {/* CTA Principal */}
